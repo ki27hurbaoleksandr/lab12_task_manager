@@ -1,0 +1,24 @@
+appId: com.example.task_manager
+name: Додавання завдання
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Завдань поки немає.*"
+
+# Перехід на екран додавання
+- tapOn:
+    id: "add_task_button"
+- assertVisible: "Нове завдання"
+
+# Введення назви та збереження
+- tapOn:
+    id: "task_title_field"
+- inputText: "Підготувати звіт"
+- tapOn:
+    id: "save_task_button"
+
+# Завдання у списку, лічильник активних збільшився
+- assertVisible: "Підготувати звіт.*"
+- assertVisible: "Список завдань · 1"
+- assertNotVisible: "Завдань поки немає.*"
+- takeScreenshot: add_task_result

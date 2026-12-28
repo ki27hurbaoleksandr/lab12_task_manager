@@ -1,0 +1,23 @@
+appId: com.example.task_manager
+name: Порожня назва завдання
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "add_task_button"
+- assertVisible: "Нове завдання"
+
+# Збереження без назви: помилка, екран не закривається
+- tapOn:
+    id: "save_task_button"
+- assertVisible: "Введіть назву завдання"
+- assertVisible: "Нове завдання"
+
+# Після виправлення те саме завдання зберігається
+- tapOn:
+    id: "task_title_field"
+- inputText: "Купити зошит"
+- tapOn:
+    id: "save_task_button"
+- assertVisible: "Купити зошит.*"
+- assertVisible: "Список завдань · 1"
